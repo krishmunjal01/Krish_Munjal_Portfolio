@@ -1,119 +1,68 @@
-<div align="center">
-  <h1>Krish Munjal - AI Product Builder Portfolio</h1>
-  <p>
-    <strong>A high-performance, animation-rich portfolio built with TanStack Start, React 19, and Tailwind CSS v4.</strong>
-  </p>
-  <p>
-    <a href="https://krishmunjal.dev/">View Live Site</a> •
-    <a href="#-tech-stack">Tech Stack</a> •
-    <a href="#-features">Features</a> •
-    <a href="#-getting-started">Getting Started</a>
-  </p>
-</div>
+# krishmunjal.dev
 
-<br />
+Source code for my personal portfolio site, live at [krishmunjal.dev](https://krishmunjal.dev/).
 
-## 📖 Overview
+I built it to showcase the actual products and automation tools I've worked on (EduAuto, CertifyAI, Dukaan Dost, and earlier freelance work) with case-study modals, screenshot previews, and system architecture diagrams instead of a plain list of links.
 
-This repository contains the source code for my personal portfolio and product builder showcase. It is designed not just as a static resume, but as a deeply interactive, aesthetic web application that highlights real-world SaaS products, AI automation systems, and engineering capabilities.
+## Stack
 
-The project leverages modern React patterns, utilizing **TanStack Start** for routing and SSR, **Framer Motion** for scroll-linked micro-interactions, and **Tailwind CSS v4** for utility-first styling.
+- React 19, TypeScript, Vite
+- TanStack Start & TanStack Router (deployed on Vercel via Nitro)
+- Tailwind CSS v4 & Radix UI (dialog, form primitives)
+- Framer Motion
+- React Hook Form + Zod (contact form via Formspree)
 
----
-
-## ⚡ Tech Stack
-
-This project is built using the cutting-edge modern web ecosystem:
-
-- **Framework**: [TanStack Start](https://tanstack.com/start/latest) (powered by [TanStack Router](https://tanstack.com/router/latest))
-- **UI Library**: [React 19](https://react.dev/)
-- **State Management**: [TanStack Query (React Query)](https://tanstack.com/query/latest)
-- **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
-- **Animations**: [Framer Motion](https://www.framer.com/motion/)
-- **UI Primitives**: [Radix UI](https://www.radix-ui.com/) & Shadcn UI architecture
-- **Form Handling**: [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/)
-- **Build Tool**: [Vite](https://vitejs.dev/)
-
----
-
-## ✨ Key Features
-
-- **High-Performance Routing**: File-based, type-safe routing powered by TanStack Router.
-- **Scroll-Linked Animations**: Complex viewport-driven animations utilizing Framer Motion's `useScroll` and `useTransform`.
-- **Premium UI/UX**: Includes custom cursors, magnetic buttons, typing rotators, and glassmorphic navigation.
-- **SEO Optimized**: Native integration of JSON-LD structured data and comprehensive OpenGraph meta tags.
-- **Modular Project Showcases**: Deep-dive modals and components explaining end-to-end system architectures (e.g., EduAuto OCR pipeline).
-
----
-
-## 🚀 Getting Started
-
-Follow these steps to run the project locally.
-
-### Prerequisites
-
-Ensure you have [Node.js](https://nodejs.org/) (v18+ recommended) or [Bun](https://bun.sh/) installed.
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/krishmunjal01/Krish_Munjal_Portfolio.git
-   cd Krish_Munjal_Portfolio
-   ```
-
-2. Install dependencies:
-   ```bash
-   npm install
-   # OR
-   bun install
-   ```
-
-### Development
-
-Start the development server:
+## Local Setup
 
 ```bash
+git clone https://github.com/krishmunjal01/Krish_Munjal_Portfolio.git
+cd Krish_Munjal_Portfolio
+npm install
 npm run dev
-# OR
-bun run dev
 ```
 
-The application will be available at `http://localhost:5173` (or the port specified by Vite).
+On Windows PowerShell, if `npm.ps1` is blocked by execution policy, use `npm.cmd`.
 
-### Building for Production
+## Environment Variables
 
-To create a production-ready build:
+Copy `.env.example` to `.env` if you want analytics enabled in production builds:
+
+- `VITE_GA_MEASUREMENT_ID`: Google Analytics 4 measurement ID (skipped automatically in dev mode)
+- `VITE_FORMSPREE_ENDPOINT`: optional override for the contact form endpoint
+
+In Vercel, add `VITE_GA_MEASUREMENT_ID` under **Project Settings → Environment Variables** and redeploy.
+
+## Scripts
 
 ```bash
-npm run build
-# OR
-bun run build
+npm run dev        # local dev server
+npm run typecheck  # tsc --noEmit
+npm run lint       # eslint + prettier check
+npm run format     # prettier --write .
+npm run build      # production build
+npm run verify     # typecheck, lint, and build
 ```
 
----
-
-## 📂 Project Structure
+## Folder Layout
 
 ```text
 src/
-├── components/   # Reusable UI components (Modals, CustomCursor, Magnetic buttons)
-├── hooks/        # Custom React hooks
-├── lib/          # Utilities, API logic, and error boundaries
-├── routes/       # File-based TanStack routing (__root.tsx, index.tsx)
-└── styles.css    # Global stylesheet with Tailwind directives
+├── components/
+│   ├── layout/      # Navbar, Footer
+│   ├── projects/    # ProjectCard, ProjectModal, lightbox, diagrams, case studies
+│   ├── sections/    # Hero, Projects, OtherWork, WhatIBuild, Skills, Achievements, Contact
+│   ├── ui/          # Minimal Radix primitives used by modals and forms
+│   ├── ContactModal.tsx
+│   ├── CustomCursor.tsx
+│   └── Magnetic.tsx
+├── data/            # Project, skill, and achievement content
+├── lib/             # Site config, motion presets, utilities, SSR error handling
+├── routes/          # __root.tsx, index.tsx
+└── styles.css       # Design tokens and base styles
 ```
 
----
+## Links
 
-## 📬 Contact
-
-- **Website**: [krishmunjal.dev](https://krishmunjal.dev/)
-- **LinkedIn**: [in/krishmunjal](https://www.linkedin.com/in/krishmunjal/)
-- **GitHub**: [@krishmunjal01](https://github.com/krishmunjal01)
-
----
-
-<div align="center">
-  <sub>Built with ❤️ by Krish Munjal</sub>
-</div>
+- Site: [krishmunjal.dev](https://krishmunjal.dev/)
+- GitHub: [@krishmunjal01](https://github.com/krishmunjal01)
+- LinkedIn: [in/krishmunjal](https://www.linkedin.com/in/krishmunjal/)

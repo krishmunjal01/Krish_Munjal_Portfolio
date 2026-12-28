@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Loader2 } from "lucide-react";
+import { Check, Loader2 } from "lucide-react";
+import { SITE } from "@/lib/constants";
 import {
   Dialog,
   DialogContent,
@@ -11,101 +12,115 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "./ui/form";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "./ui/form";
 import { Input } from "./ui/input";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 
 const formSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters."),
-  email: z.string().email("Please enter a valid email address."),
-  message: z.string().min(10, "Message must be at least 10 characters."),
+  name: z.string().trim().min(2, "Name must be at least 2 characters."),
+  email: z.string().trim().email("Please enter a valid email address."),
+  message: z.string().trim().min(10, "Message must be at least 10 characters."),
+  _gotcha: z.string().optional(),
 });
+
+type ContactFormValues = z.infer<typeof formSchema>;
 
 export function ContactModal({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
-  const [copySuccess, setCopySuccess] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"idle" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
 
-  const form = useForm<z.infer<typeof formSchema>>({
+  const form = useForm<ContactFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       name: "",
       email: "",
       message: "",
+      _gotcha: "",
     },
   });
 
-  const onSubmit = async (values: z.infer<typeof formSchema>) => {
+  const onSubmit = async (values: ContactFormValues) => {
+    if (values._gotcha) return; // Spam honeypot tripped silently.
     setIsSubmitting(true);
-    setSubmitStatus('idle');
+    setSubmitStatus("idle");
+    setErrorMessage("");
+
     try {
-      // Send the data to the user's Formspree endpoint
-      const response = await fetch("https://formspree.io/f/xlgyrdrv", {
+      const response = await fetch(SITE.formspreeEndpoint, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
+          Accept: "application/json",
         },
-        body: JSON.stringify(values),
+        body: JSON.stringify({
+          name: values.name,
+          email: values.email,
+          message: values.message,
+        }),
       });
 
-      if (response.ok) {
-        setSubmitStatus('success');
-      } else {
-        throw new Error("Failed to send message.");
+      if (!response.ok) {
+        let message = "Something went wrong. Please try again or email me directly.";
+        try {
+          const data = (await response.json()) as {
+            errors?: Array<{ message?: string }>;
+            error?: string;
+          };
+          message = data.errors?.[0]?.message || data.error || message;
+        } catch {
+          // Keep default error copy when response is not JSON.
+        }
+        throw new Error(message);
       }
-    } catch (error) {
-      setSubmitStatus('error');
+
+      setSubmitStatus("success");
+    } catch (err) {
+      setErrorMessage(
+        err instanceof Error
+          ? err.message
+          : "Something went wrong. Please try again or email me directly.",
+      );
+      setSubmitStatus("error");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleCopyEmail = (e: React.MouseEvent) => {
-    e.preventDefault();
-    navigator.clipboard.writeText("krishmunjal126@gmail.com");
-    setCopySuccess(true);
-    setTimeout(() => setCopySuccess(false), 2000);
-  };
-
-  const handleTriggerClick = (e: React.MouseEvent) => {
-    const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-    if (isMobile) {
-      e.preventDefault();
-      window.location.href = "mailto:krishmunjal126@gmail.com";
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(SITE.email);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
+    } finally {
+      window.setTimeout(() => setCopyState("idle"), 2400);
     }
   };
 
   const handleOpenChange = (newOpen: boolean) => {
     setOpen(newOpen);
     if (!newOpen) {
-      setTimeout(() => {
-        setSubmitStatus('idle');
+      window.setTimeout(() => {
+        setSubmitStatus("idle");
+        setErrorMessage("");
+        setCopyState("idle");
         form.reset();
-      }, 300);
+      }, 250);
     }
   };
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogTrigger asChild onClick={handleTriggerClick}>
-        {children}
-      </DialogTrigger>
+      <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
-        {submitStatus === 'success' ? (
-          <div className="flex flex-col items-center justify-center py-10 text-center">
+        {submitStatus === "success" ? (
+          <div className="flex flex-col items-center justify-center py-8 text-center">
             <div className="mb-4 rounded-full bg-primary/10 p-4 text-primary">
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
+              <Check className="h-9 w-9" aria-hidden="true" />
             </div>
             <DialogTitle className="text-2xl font-bold">Message Sent!</DialogTitle>
             <DialogDescription className="mt-2 text-base text-muted-foreground">
@@ -126,6 +141,16 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
 
             <Form {...form}>
               <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 pt-4">
+                {/* Formspree spam honeypot */}
+                <input
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                  {...form.register("_gotcha")}
+                />
+
                 <FormField
                   control={form.control}
                   name="name"
@@ -133,7 +158,12 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel>Your Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="John Doe" disabled={isSubmitting} {...field} />
+                        <Input
+                          placeholder="John Doe"
+                          autoComplete="name"
+                          disabled={isSubmitting}
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -146,7 +176,13 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                     <FormItem>
                       <FormLabel>Email Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="john@example.com" disabled={isSubmitting} {...field} />
+                        <Input
+                          type="email"
+                          placeholder="john@example.com"
+                          autoComplete="email"
+                          disabled={isSubmitting}
+                          {...field}
+                        />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -171,9 +207,12 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                   )}
                 />
 
-                {submitStatus === 'error' && (
-                  <div className="rounded-md bg-destructive/15 p-3 text-sm font-medium text-destructive">
-                    Something went wrong. Please try again later, or use the copy email link below.
+                {submitStatus === "error" && (
+                  <div
+                    role="alert"
+                    className="rounded-md bg-destructive/10 p-3 text-sm font-medium text-destructive"
+                  >
+                    {errorMessage}
                   </div>
                 )}
 
@@ -181,7 +220,7 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                   <Button type="submit" disabled={isSubmitting} className="w-full">
                     {isSubmitting ? (
                       <>
-                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                        <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                         Sending...
                       </>
                     ) : (
@@ -192,9 +231,13 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="text-xs text-muted-foreground hover:text-foreground text-center transition-colors hover:underline"
+                    className="text-center text-xs text-muted-foreground transition-colors hover:text-foreground hover:underline"
                   >
-                    {copySuccess ? "✓ Email copied to clipboard!" : "Or click here to copy my email address instead"}
+                    {copyState === "copied"
+                      ? "✓ Email copied to clipboard!"
+                      : copyState === "error"
+                        ? `Could not copy - email me at ${SITE.email}`
+                        : "Or click here to copy my email address instead"}
                   </button>
                 </div>
               </form>

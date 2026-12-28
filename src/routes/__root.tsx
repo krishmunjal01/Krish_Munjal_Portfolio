@@ -1,13 +1,15 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "framer-motion";
 import {
-  Outlet,
-  Link,
-  createRootRouteWithContext,
-  useRouter,
+  type ErrorComponentProps,
   HeadContent,
+  Link,
+  Outlet,
   Scripts,
+  createRootRoute,
+  useRouter,
 } from "@tanstack/react-router";
-
+import CustomCursor from "@/components/CustomCursor";
+import { SITE } from "@/lib/constants";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
@@ -22,7 +24,7 @@ function NotFoundComponent() {
         <div className="mt-6">
           <Link
             to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:brightness-110"
           >
             Go home
           </Link>
@@ -32,7 +34,7 @@ function NotFoundComponent() {
   );
 }
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
@@ -47,17 +49,18 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           <button
+            type="button"
             onClick={() => {
               router.invalidate();
               reset();
             }}
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
+            className="inline-flex items-center justify-center rounded-full bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground transition-all hover:brightness-110"
           >
             Try again
           </button>
           <a
             href="/"
-            className="inline-flex items-center justify-center rounded-md border border-input bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-accent"
+            className="inline-flex items-center justify-center rounded-full border border-input bg-card px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
           >
             Go home
           </a>
@@ -67,37 +70,76 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+const JSON_LD = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: SITE.name,
+    url: SITE.url,
+    image: SITE.ogImage,
+    jobTitle: "Software Engineer",
+    description: SITE.description,
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "Chandigarh University",
+    },
+    knowsAbout: [
+      "AI Automation",
+      "Full-Stack Web Development",
+      "SaaS Architecture",
+      "React",
+      "Node.js",
+      "Python",
+    ],
+    sameAs: [SITE.github, SITE.linkedin],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: SITE.name,
+    url: `${SITE.url}/`,
+  },
+];
+
+export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Krish Munjal - Building AI systems that give you your time back." },
-      { name: "description", content: "Krish Munjal is a software engineer and product builder from India specializing in AI automation systems and real-world products. View my portfolio, projects, and resume." },
-      { name: "author", content: "Krish Munjal" },
-      { property: "og:site_name", content: "Krish Munjal" },
-      { property: "og:title", content: "Krish Munjal - Building AI systems that give you your time back." },
-      { property: "og:description", content: "Krish Munjal is a software engineer and product builder from India specializing in AI automation systems and real-world products." },
+      { title: SITE.title },
+      { name: "description", content: SITE.description },
+      { name: "author", content: SITE.name },
+      { name: "theme-color", content: "#faf6f0" },
+      { property: "og:site_name", content: SITE.name },
+      { property: "og:title", content: SITE.title },
+      { property: "og:description", content: SITE.description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://krishmunjal.dev/" },
-      { property: "og:image", content: "https://krishmunjal.dev/og-image.png" },
+      { property: "og:url", content: `${SITE.url}/` },
+      { property: "og:image", content: SITE.ogImage },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: SITE.ogImageAlt },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@KrishMunjal" },
-      { name: "twitter:title", content: "Krish Munjal - Building AI systems that give you your time back." },
-      { name: "twitter:description", content: "Krish Munjal is a software engineer and product builder from India specializing in AI automation systems and real-world products." },
-      { name: "twitter:image", content: "https://krishmunjal.dev/og-image.png" },
+      { name: "twitter:title", content: SITE.title },
+      { name: "twitter:description", content: SITE.description },
+      { name: "twitter:image", content: SITE.ogImage },
     ],
     links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
+      { rel: "canonical", href: `${SITE.url}/` },
+      { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
-      { rel: "stylesheet", href: "https://api.fontshare.com/v2/css?f[]=satoshi@700,500,900&display=swap" },
-      { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/favicon.png" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
+      {
+        rel: "stylesheet",
+        href: "https://api.fontshare.com/v2/css?f[]=satoshi@500,700,900&display=swap",
+      },
+      { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32x32.png" },
+      { rel: "icon", type: "image/png", sizes: "180x180", href: "/apple-touch-icon.png" },
+      { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
     ],
   }),
   shellComponent: RootShell,
@@ -107,52 +149,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: React.ReactNode }) {
+  const enableGa = import.meta.env.PROD && Boolean(SITE.gaMeasurementId);
+
   return (
     <html lang="en">
       <head>
         <HeadContent />
-        {/* Google tag (gtag.js) */}
-        <script async src="https://www.googletagmanager.com/gtag/js?id=G-E4KB2M1B3T"></script>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-E4KB2M1B3T');
-            `,
-          }}
-        />
-        {/* JSON-LD Structured Data */}
+        {enableGa && (
+          <>
+            <script
+              async
+              src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}
+            />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.gaMeasurementId}');`,
+              }}
+            />
+          </>
+        )}
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify([
-              {
-                "@context": "https://schema.org",
-                "@type": "Person",
-                "name": "Krish Munjal",
-                "url": "https://krishmunjal.dev",
-                "image": "https://krishmunjal.dev/og-image.png",
-                "jobTitle": "Software Engineer",
-                "description": "Software engineer based in India, actively looking for internships and roles where I can build AI automation and real-world products.",
-                "sameAs": [
-                  "https://github.com/krishmunjal01",
-                  "https://www.linkedin.com/in/krishmunjal/"
-                ]
-              },
-              {
-                "@context": "https://schema.org",
-                "@type": "WebSite",
-                "name": "Krish Munjal",
-                "url": "https://krishmunjal.dev/"
-              }
-            ]),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
       </head>
       <body>
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[120] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-primary-foreground"
+        >
+          Skip to content
+        </a>
         {children}
         <Scripts />
       </body>
@@ -160,16 +187,11 @@ function RootShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-import CustomCursor from "../components/CustomCursor";
-
 function RootComponent() {
-  const { queryClient } = Route.useRouteContext();
-
   return (
-    <QueryClientProvider client={queryClient}>
+    <MotionConfig reducedMotion="user">
       <CustomCursor />
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
-    </QueryClientProvider>
+    </MotionConfig>
   );
 }
