@@ -1,4 +1,4 @@
-import { Check, Lock, Rocket, Settings2, TrendingUp } from "lucide-react";
+import { Check, Lock, Mail, Rocket, Settings2 } from "lucide-react";
 import {
   CaseStudyCard,
   CaseStudyDot,
@@ -9,182 +9,138 @@ import {
 
 export function CertifyAICaseStudy() {
   return (
-    <div className="space-y-12">
+    <div className="space-y-10">
       <CaseStudyProblemBox
-        eyebrow="Problem Context (Operational Gap)"
-        intro="In most academic and professional events:"
+        eyebrow="Problem Context"
+        intro="In most college and professional events:"
         causes={[
-          "Certificates are created manually in design tools",
-          "Names are edited individually (or exported into one massive PDF participants must search)",
-          "Distribution is handled one-by-one over email",
+          "Certificates are edited one by one in design tools",
+          "Bulk exports often produce one giant PDF where participants search for their own name",
+          "Distribution happens manually via individual emails",
         ]}
-        consequencesIntro="This leads to:"
+        consequencesIntro="This causes:"
         consequences={[
-          "High repetitive manual effort",
-          "Frequent spelling, formatting, and duplicate-entry errors",
-          "Delays in post-event certificate delivery",
-          "Poor scalability as participant counts grow",
+          "Hours of repetitive work for event volunteers",
+          "Spelling, alignment, and duplicate-entry errors",
+          "Delayed delivery after events conclude",
         ]}
       />
 
       <section>
-        <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary">
-          System Approach & Architecture
-        </h4>
-        <p className="mb-6 text-base leading-relaxed text-muted-foreground">
-          CertifyAI replaces that fragmented process with a{" "}
-          <strong>structured automation pipeline</strong> where clean participant CSV input triggers
-          batch generation and automated delivery across four modular stages:
-        </p>
-        <div className="grid gap-3 md:grid-cols-4">
-          {[
-            "1. Input Layer",
-            "2. Validation Layer",
-            "3. Generation Engine",
-            "4. Distribution System",
-          ].map((stage) => (
-            <div
-              key={stage}
-              className="rounded-xl border border-border bg-card/60 p-4 text-center text-sm font-semibold text-foreground/85"
-            >
-              {stage}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h4 className="mb-6 text-xl font-bold tracking-tight">Core Workflow Pipeline</h4>
+        <h4 className="mb-5 text-xl font-bold tracking-tight">How the Workflow Runs</h4>
         <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 md:p-8">
-          <div className="relative ml-4 space-y-8 border-l-2 border-primary/20 pl-6">
+          <div className="relative ml-4 space-y-6 border-l-2 border-primary/20 pl-6">
             <div className="relative">
               <CaseStudyDot />
-              <h5 className="mb-2 font-semibold text-primary">1. Data Ingestion</h5>
-              <ul className="space-y-1.5 text-sm text-foreground/85">
-                <li>• Event organizers upload structured participant CSV data</li>
-                <li>• Includes name, email, role, and event details</li>
-              </ul>
+              <h5 className="mb-1 font-semibold text-primary-ink">
+                1. Upload Template &amp; Save Fields Once
+              </h5>
+              <p className="text-sm text-muted-foreground">
+                Upload a certificate template, visually place the Name and UID fields once, and save
+                the layout so future batches stay perfectly aligned.
+              </p>
             </div>
-
             <div className="relative">
               <CaseStudyDot />
-              <h5 className="mb-2 font-semibold text-primary">2. Validation Layer</h5>
-              <ul className="space-y-1.5 text-sm text-foreground/85">
-                <li>• Missing required field checks</li>
-                <li>• Duplicate entry detection</li>
-                <li>• Consistent formatting before rendering begins</li>
-              </ul>
+              <h5 className="mb-1 font-semibold text-primary-ink">
+                2. Import Excel Participant Sheet
+              </h5>
+              <p className="text-sm text-muted-foreground">
+                Import participant rows containing Name, UID, and Email.
+              </p>
             </div>
-
             <div className="relative">
               <CaseStudyDot />
-              <h5 className="mb-2 font-semibold text-primary">3. Certificate Generation Engine</h5>
-              <ul className="space-y-1.5 text-sm text-foreground/85">
-                <li>• Reusable certificate templates with placeholder mapping</li>
-                <li>• Dynamic name, role, and event binding</li>
-                <li>• Programmatic bulk rendering to PDF/image files</li>
-              </ul>
+              <h5 className="mb-1 font-semibold text-primary-ink">
+                3. Generate &amp; Manually Review
+              </h5>
+              <p className="text-sm text-muted-foreground">
+                Auto-generate every certificate, then review and adjust individual names or UIDs if
+                anything needs fine-tuning.
+              </p>
             </div>
-
             <div className="relative">
               <CaseStudyDot />
-              <h5 className="mb-2 font-semibold text-primary">4. Automated Distribution</h5>
-              <ul className="space-y-1.5 text-sm text-foreground/85">
-                <li>• Individual certificate attachments sent via batch email</li>
-                <li>• Handles large recipient lists reliably with minimal manual input</li>
-              </ul>
+              <h5 className="mb-1 font-semibold text-primary-ink">
+                4. Download ZIP or Email Individually
+              </h5>
+              <p className="text-sm text-muted-foreground">
+                Export all certificates as a ZIP, or type a custom subject and email body so each
+                participant receives only their own certificate.
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="grid gap-6 md:grid-cols-2">
-        <CaseStudyCard
-          title={
-            <>
-              <Settings2 className="h-4 w-4 text-primary" aria-hidden="true" />
-              Engineering Decisions
-            </>
-          }
-        >
-          <ul className="space-y-1.5 text-sm text-muted-foreground">
-            <li>• Automated script pipeline instead of manual design workflows</li>
-            <li>• Validation-first gate to stop bad data before rendering</li>
-            <li>• Reusable templates across multiple event formats</li>
-          </ul>
-        </CaseStudyCard>
-
+      <section className="grid gap-5 md:grid-cols-2">
         <CaseStudyCard
           title={
             <>
               <Rocket className="h-4 w-4 text-primary" aria-hidden="true" />
-              Deployment Context
+              Live Usage Inside IEEE CUSB
             </>
           }
         >
-          <p className="mb-2 text-sm font-medium text-foreground">
-            Used in live IEEE CIS CUSB events:
+          <p className="text-sm text-muted-foreground">
+            Integrated directly into the IEEE CUSB Digital Operations Platform, generating and
+            emailing <strong>500+ personalized certificates</strong> for real branch events.
           </p>
-          <ul className="space-y-1.5 text-sm text-muted-foreground">
-            <li>• Bulk certificate generation across participant rosters</li>
-            <li>• Automated email dispatch without manual attachment sorting</li>
-          </ul>
         </CaseStudyCard>
 
         <CaseStudyCard
           title={
             <>
-              <TrendingUp className="h-4 w-4 text-primary" aria-hidden="true" />
-              Impact
+              <Settings2 className="h-4 w-4 text-primary" aria-hidden="true" />
+              Why Manual Review Matters
             </>
           }
         >
-          <ul className="space-y-1.5 text-sm text-muted-foreground">
-            <li>• Eliminates repetitive one-by-one editing</li>
-            <li>• Reduces delivery time from hours to minutes</li>
-            <li>• Guarantees consistent formatting on every certificate</li>
-          </ul>
+          <p className="text-sm text-muted-foreground">
+            Long names and typos break rigid scripts. Keeping a fast manual adjustment step ensures
+            every certificate looks clean before dispatch.
+          </p>
+        </CaseStudyCard>
+
+        <CaseStudyCard
+          title={
+            <>
+              <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+              Private Individual Delivery
+            </>
+          }
+        >
+          <p className="text-sm text-muted-foreground">
+            Participants receive only their own certificate file via customizable email templates,
+            never a shared folder or full ZIP.
+          </p>
         </CaseStudyCard>
 
         <CaseStudyCard
           title={
             <>
               <Lock className="h-4 w-4 text-primary" aria-hidden="true" />
-              System Constraints & Choices
+              Codebase Status
             </>
           }
         >
-          <ul className="space-y-1.5 text-sm text-muted-foreground">
-            <li>• Codebase kept private due to internal event usage</li>
-            <li>• Prioritized deterministic reliability over complex ML models</li>
-          </ul>
+          <p className="text-sm text-muted-foreground">
+            Kept private as an internal IEEE CIS CUSB tool powering live student-branch events.
+          </p>
         </CaseStudyCard>
       </section>
 
-      <section className="rounded-2xl border border-primary/20 bg-card p-6 md:p-8">
-        <h4 className="mb-4 text-xl font-bold tracking-tight">
-          How CertifyAI Differs from Design Tools (e.g., Canva)
-        </h4>
-        <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
-          Design tools automate <em>file creation</em>, but still leave validation, duplicate
-          checks, and individual email delivery to organizers. CertifyAI automates the entire
-          post-event operations pipeline end-to-end.
-        </p>
+      <section className="rounded-2xl border border-border bg-card/60 p-5">
         <div className="grid gap-3 sm:grid-cols-2">
           {[
-            "Validation-first input pipeline",
-            "Programmatic bulk generation",
-            "Integrated batch email distribution",
-            "Proven in live student-chapter events",
+            "Reusable saved field positions",
+            "Excel batch imports",
+            "Manual name & UID verification",
+            "500+ personalized deliveries",
           ].map((item) => (
-            <div
-              key={item}
-              className="flex items-center gap-3 rounded-xl border border-border bg-secondary/40 p-3.5"
-            >
-              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-                <Check className="h-3.5 w-3.5" aria-hidden="true" />
-              </span>
-              <span className="text-sm font-medium text-foreground/85">{item}</span>
+            <div key={item} className="flex items-center gap-2.5 text-sm text-foreground/85">
+              <Check className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+              <span>{item}</span>
             </div>
           ))}
         </div>
@@ -193,17 +149,16 @@ export function CertifyAICaseStudy() {
       <CaseStudyPillList
         title="Future Roadmap"
         items={[
-          "QR-based certificate verification portal",
-          "AI/ML anomaly & tamper detection",
-          "Organizer analytics dashboard",
-          "One-click template editor",
+          "QR-based public verification portal",
+          "Bounce & delivery retry dashboard",
+          "Additional dynamic field types",
         ]}
       />
 
       <CaseStudyFooterTakeaway
-        title="Final Take"
-        summary="CertifyAI focuses on real operational reliability, turning a tedious multi-hour event bottleneck into a clean, repeatable automation pipeline."
-        quote="“Designed to automate processes at scale, not just generate files.”"
+        title="Summary"
+        summary="Built to remove a painful multi-hour post-event bottleneck reliably inside live IEEE events."
+        quote="Automating operations end-to-end, not just file exports."
       />
     </div>
   );

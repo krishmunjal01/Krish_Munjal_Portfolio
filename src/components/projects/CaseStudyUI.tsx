@@ -78,7 +78,9 @@ export function CaseStudyFooterTakeaway({
 export function CaseStudyPillList({ title, items }: { title: string; items: string[] }) {
   return (
     <section>
-      <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary">{title}</h4>
+      <h4 className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-primary-ink">
+        {title}
+      </h4>
       <div className="flex flex-wrap gap-2.5">
         {items.map((item) => (
           <span

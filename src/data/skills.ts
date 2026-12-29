@@ -1,27 +1,3 @@
-export type CapabilityItem = {
-  title: string;
-  desc: string;
-  icon: "sparkles" | "layers" | "workflow";
-};
-
-export const CAPABILITIES: CapabilityItem[] = [
-  {
-    title: "AI Automation Systems",
-    desc: "Pipelines that replace repetitive manual workflows with reliable software.",
-    icon: "sparkles",
-  },
-  {
-    title: "SaaS Products",
-    desc: "Multi-tenant, role-based full-stack tools shipped for real users.",
-    icon: "layers",
-  },
-  {
-    title: "Workflow Optimization",
-    desc: "Operational tools and dashboards that help small teams move faster.",
-    icon: "workflow",
-  },
-];
-
 export type SkillGroup = {
   label: string;
   items: string[];
@@ -30,14 +6,35 @@ export type SkillGroup = {
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     label: "Languages",
-    items: ["Python", "JavaScript", "TypeScript", "C / C++"],
+    items: ["JavaScript", "TypeScript", "Python", "C++", "Java"],
   },
   {
-    label: "Web & Backend",
-    items: ["React", "Node.js", "Express", "Prisma", "REST APIs"],
+    label: "Frontend",
+    items: ["React", "Next.js", "TanStack Start", "Tailwind CSS", "HTML", "CSS", "Framer Motion"],
   },
   {
-    label: "AI, Tools & Cloud",
-    items: ["OpenAI API", "OCR Pipelines", "WhatsApp API", "Firebase", "Git"],
+    label: "Backend",
+    items: ["Node.js", "Express", "FastAPI", "Nitro", "REST APIs", "WebSockets"],
+  },
+  {
+    label: "Databases & Cloud",
+    items: ["PostgreSQL", "Supabase", "SQLite", "Prisma", "Drizzle", "Vercel"],
+  },
+  {
+    label: "AI & Systems",
+    items: [
+      "Machine Learning",
+      "PCA",
+      "OCR",
+      "YOLO",
+      "RAG",
+      "Groq",
+      "pgvector",
+      "Multi-WAN Networking",
+    ],
+  },
+  {
+    label: "Tools",
+    items: ["Git", "GitHub", "Postman", "PowerShell", "Zod", "React Hook Form", "Vitest"],
   },
 ];

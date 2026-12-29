@@ -1,16 +1,18 @@
 import { motion } from "framer-motion";
+import { Mail } from "lucide-react";
 import { ContactModal } from "@/components/ContactModal";
+import Magnetic from "@/components/Magnetic";
 import { SITE } from "@/lib/constants";
-import { EASE_EDITORIAL, fadeUp, stagger } from "@/lib/motion";
+import { VIEWPORT_BLOCK, cardReveal, fadeUp, stagger } from "@/lib/motion";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative px-6 py-32">
+    <section id="contact" className="relative border-t border-border px-6 py-20 sm:py-24">
       <div className="pointer-events-none absolute inset-0 bg-background" />
       <motion.div
         initial="hidden"
         whileInView="show"
-        viewport={{ once: true }}
+        viewport={VIEWPORT_BLOCK}
         variants={stagger}
         className="relative mx-auto max-w-3xl text-center"
       >
@@ -21,39 +23,36 @@ export function Contact() {
           Contact
         </motion.div>
         <motion.h2
-          initial={{ opacity: 0, scale: 0.9 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7, ease: EASE_EDITORIAL }}
+          variants={cardReveal}
           className="text-balance text-5xl font-bold tracking-tight sm:text-6xl"
         >
           Let's build something <span className="font-serif italic text-primary">impactful</span>{" "}
           together.
         </motion.h2>
         <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-          I'm a software engineer based in India, currently studying at Chandigarh University. I'm
-          actively looking for internships and roles where I can build AI automation and real-world
-          products. Have an idea or a problem worth solving? Let's talk.
+          I'm a Computer Science Engineering student at Chandigarh University, open to software
+          engineering internships, full-stack products, and applied research collaborations. Have an
+          idea or problem worth solving? Let's talk.
         </motion.p>
 
         <motion.div
           variants={fadeUp}
           className="mt-10 flex flex-wrap items-center justify-center gap-3"
         >
-          <ContactModal>
-            <motion.button
-              type="button"
-              whileHover={{ scale: 1.06 }}
-              whileTap={{ scale: 0.97 }}
-              transition={{ type: "spring", stiffness: 300, damping: 20 }}
-              className="group relative rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground premium-shadow transition-all duration-300 hover:brightness-110"
-            >
-              Send Me an Email
-              <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                →
-              </span>
-            </motion.button>
-          </ContactModal>
+          <Magnetic>
+            <ContactModal>
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.06 }}
+                whileTap={{ scale: 0.97 }}
+                transition={{ type: "spring", stiffness: 300, damping: 20 }}
+                className="relative inline-flex items-center gap-2 rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground premium-shadow transition-all duration-300 hover:brightness-110"
+              >
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                Send Me an Email
+              </motion.button>
+            </ContactModal>
+          </Magnetic>
         </motion.div>
 
         <motion.div
@@ -64,23 +63,26 @@ export function Contact() {
             href={SITE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="link-underline transition-colors hover:text-foreground"
           >
-            GitHub ↗
+            GitHub
           </a>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
           <a
             href={SITE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="link-underline transition-colors hover:text-foreground"
           >
-            LinkedIn ↗
+            LinkedIn
           </a>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
           <ContactModal>
-            <button type="button" className="transition-colors hover:text-foreground">
-              Email ↗
+            <button
+              type="button"
+              className="link-underline transition-colors hover:text-foreground"
+            >
+              Email
             </button>
           </ContactModal>
         </motion.div>

@@ -2,22 +2,22 @@ export const SITE = {
   name: "Krish Munjal",
   brand: "krishmunjal.dev",
   url: "https://krishmunjal.dev",
-  title: "Krish Munjal | Building AI systems that give you your time back.",
+  title: "Krish Munjal | Software Developer, Full-Stack & Intelligent Systems",
   description:
-    "Krish Munjal is a software engineer and product builder from India building AI-powered automation systems, SaaS products, and workflow tools.",
+    "Krish Munjal is a Computer Science Engineering student at Chandigarh University and Webmaster at IEEE CUSB, building full-stack platforms, intelligent systems, and practical automation.",
   ogImage: "https://krishmunjal.dev/og-image.jpg",
-  ogImageAlt: "Krish Munjal - Software Engineer & Product Builder",
+  ogImageAlt: "Krish Munjal - Software Developer & IEEE CUSB Webmaster",
   email: "krishmunjal126@gmail.com",
   github: "https://github.com/krishmunjal01",
   linkedin: "https://www.linkedin.com/in/krishmunjal/",
+  resumePath: "/Krish_Munjal_Resume.pdf",
   formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || "https://formspree.io/f/xlgyrdrv",
   gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "",
 } as const;
 
 export const NAV_LINKS = [
   { href: "#work", label: "Work" },
-  { href: "#build", label: "Build" },
+  { href: "#experience", label: "Experience" },
+  { href: "#research", label: "Research" },
   { href: "#skills", label: "Skills" },
-  { href: "#achievements", label: "Recognition" },
-  { href: "#contact", label: "Contact" },
 ] as const;

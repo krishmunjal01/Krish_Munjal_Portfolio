@@ -2,13 +2,13 @@
 
 Source code for my personal portfolio site, live at [krishmunjal.dev](https://krishmunjal.dev/).
 
-I built it to showcase the actual products and automation tools I've worked on (EduAuto, CertifyAI, Dukaan Dost, and earlier freelance work) with case-study modals, screenshot previews, and system architecture diagrams instead of a plain list of links.
+It covers the software platforms, systems projects, research, and client work I've shipped, including the IEEE CUSB Digital Operations Platform, NetSense, EduAuto, Urban Eye, CertifyAI, Dukaan Dost, Universal Educational & Charitable Trust, and Minoti Memorials.
 
 ## Stack
 
-- React 19, TypeScript, Vite
+- React 19, TypeScript, Vite 8
 - TanStack Start & TanStack Router (deployed on Vercel via Nitro)
-- Tailwind CSS v4 & Radix UI (dialog, form primitives)
+- Tailwind CSS v4 & Radix UI (dialog and form primitives)
 - Framer Motion
 - React Hook Form + Zod (contact form via Formspree)
 
@@ -30,7 +30,7 @@ Copy `.env.example` to `.env` if you want analytics enabled in production builds
 - `VITE_GA_MEASUREMENT_ID`: Google Analytics 4 measurement ID (skipped automatically in dev mode)
 - `VITE_FORMSPREE_ENDPOINT`: optional override for the contact form endpoint
 
-In Vercel, add `VITE_GA_MEASUREMENT_ID` under **Project Settings → Environment Variables** and redeploy.
+In Vercel, add `VITE_GA_MEASUREMENT_ID` under **Project Settings -> Environment Variables** and redeploy.
 
 ## Scripts
 
@@ -49,13 +49,13 @@ npm run verify     # typecheck, lint, and build
 src/
 ├── components/
 │   ├── layout/      # Navbar, Footer
-│   ├── projects/    # ProjectCard, ProjectModal, lightbox, diagrams, case studies
-│   ├── sections/    # Hero, Projects, OtherWork, WhatIBuild, Skills, Achievements, Contact
+│   ├── projects/    # Flagship, standard & compact cards, schematics, modal, lightbox, case studies
+│   ├── sections/    # Hero, Projects, ClientWork, ExperienceRecognition, Research, Skills, Contact
 │   ├── ui/          # Minimal Radix primitives used by modals and forms
 │   ├── ContactModal.tsx
 │   ├── CustomCursor.tsx
 │   └── Magnetic.tsx
-├── data/            # Project, skill, and achievement content
+├── data/            # Typed project, experience, research, skill, and achievement content
 ├── lib/             # Site config, motion presets, utilities, SSR error handling
 ├── routes/          # __root.tsx, index.tsx
 └── styles.css       # Design tokens and base styles

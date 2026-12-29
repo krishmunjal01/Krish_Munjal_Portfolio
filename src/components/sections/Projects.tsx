@@ -1,45 +1,80 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { PROJECTS, type Project } from "@/data/projects";
+import { FEATURED_PROJECTS, FLAGSHIP_PROJECT, MORE_PROJECTS, type Project } from "@/data/projects";
+import { FlagshipProjectCard } from "@/components/projects/FlagshipProjectCard";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import { CompactProjectCard } from "@/components/projects/CompactProjectCard";
 import { ProjectModal } from "@/components/projects/ProjectModal";
-import { fadeUp, stagger } from "@/lib/motion";
+import { VIEWPORT_BLOCK, fadeUp, stagger } from "@/lib/motion";
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
   return (
-    <section id="work" className="relative px-6 py-28 sm:py-32">
-      <motion.div
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, margin: "-100px" }}
-        variants={stagger}
-        className="mx-auto max-w-6xl"
-      >
-        <motion.div variants={fadeUp} className="mb-14 max-w-2xl sm:mb-16">
-          <div className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-primary">
-            Featured Work
-          </div>
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Products, not just projects.
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Three things I've built end-to-end, from operational problem to deployed system.
-          </p>
+    <section id="work" className="relative px-6 py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl">
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={VIEWPORT_BLOCK}
+          variants={stagger}
+          className="mb-10 max-w-2xl sm:mb-12"
+        >
+          <motion.div
+            variants={fadeUp}
+            className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-primary"
+          >
+            Selected Work
+          </motion.div>
+          <motion.h2 variants={fadeUp} className="text-4xl font-bold tracking-tight sm:text-5xl">
+            Built to run in the real world.
+          </motion.h2>
+          <motion.p variants={fadeUp} className="mt-4 text-lg text-muted-foreground">
+            Production platforms, systems projects, and tools shipped from problem to deployment.
+          </motion.p>
         </motion.div>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {PROJECTS.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              onOpenModal={() => setSelectedProject(project)}
-            />
-          ))}
+        <div className="space-y-6">
+          <FlagshipProjectCard
+            project={FLAGSHIP_PROJECT}
+            onOpenModal={() => setSelectedProject(FLAGSHIP_PROJECT)}
+          />
+
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {FEATURED_PROJECTS.map((project, idx) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={idx + 2}
+                onOpenModal={() => setSelectedProject(project)}
+              />
+            ))}
+          </div>
+
+          <div className="pt-4">
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={VIEWPORT_BLOCK}
+              variants={fadeUp}
+              className="mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground"
+            >
+              More Work
+            </motion.div>
+            <div className="grid gap-5 md:grid-cols-2">
+              {MORE_PROJECTS.map((project, idx) => (
+                <CompactProjectCard
+                  key={project.id}
+                  project={project}
+                  index={idx + 5}
+                  staggerIndex={idx}
+                  onOpenModal={() => setSelectedProject(project)}
+                />
+              ))}
+            </div>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
       <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>

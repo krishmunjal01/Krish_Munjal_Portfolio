@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Magnetic from "@/components/Magnetic";
 import { EASE_EDITORIAL, fadeUp, stagger } from "@/lib/motion";
 
-const TYPING_WORDS = ["AI-powered systems", "automation workflows", "SaaS products"];
+const TYPING_WORDS = ["full-stack platforms", "intelligent systems", "automation workflows"];
 
 function TypingRotator() {
   const [wordIndex, setWordIndex] = useState(0);
@@ -39,12 +39,14 @@ function TypingRotator() {
   }, [text, deleting, wordIndex, reducedMotion]);
 
   if (reducedMotion) {
-    return <span className="font-medium text-primary">AI-powered systems</span>;
+    return <span className="font-medium text-primary">full-stack platforms</span>;
   }
 
   return (
     <>
-      <span className="sr-only">AI-powered systems, automation workflows, and SaaS products</span>
+      <span className="sr-only">
+        full-stack platforms, intelligent systems, and automation workflows
+      </span>
       <span
         aria-hidden="true"
         className="relative inline-flex items-baseline font-medium text-primary"
@@ -96,17 +98,17 @@ export function Hero() {
 
           <motion.h2
             variants={fadeUp}
-            className="mx-auto mt-5 min-h-[2.6em] max-w-3xl text-balance text-2xl font-semibold leading-tight text-foreground/95 sm:text-3xl md:text-4xl lg:mx-0"
+            className="mx-auto mt-5 min-h-[3.9em] max-w-3xl text-balance text-2xl font-semibold leading-tight text-foreground/95 sm:min-h-[2.6em] sm:text-3xl md:text-4xl lg:mx-0"
           >
-            I build <TypingRotator /> that replace manual work with automation.
+            I build <TypingRotator /> that solve real problems.
           </motion.h2>
 
           <motion.p
             variants={fadeUp}
             className="mx-auto mt-3 max-w-2xl text-balance text-base text-muted-foreground sm:text-lg lg:mx-0"
           >
-            Focused on building real-world SaaS products, AI tools, and automation systems used in
-            practical environments.
+            Computer Science Engineering student at Chandigarh University and Webmaster at IEEE
+            CUSB, building reliable software, systems, and practical automation.
           </motion.p>
 
           <motion.div
@@ -119,12 +121,9 @@ export function Hero() {
                 whileTap={{ scale: 0.97 }}
                 transition={{ type: "spring", stiffness: 320, damping: 20 }}
                 href="#work"
-                className="group relative inline-flex items-center overflow-hidden rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground premium-shadow transition-all duration-300 hover:brightness-110"
+                className="relative inline-flex items-center overflow-hidden rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground premium-shadow transition-all duration-300 hover:brightness-110"
               >
                 View My Work
-                <span className="ml-2 inline-block transition-transform group-hover:translate-x-1">
-                  →
-                </span>
               </motion.a>
             </Magnetic>
             <Magnetic>
@@ -140,16 +139,12 @@ export function Hero() {
             </Magnetic>
           </motion.div>
 
-          <motion.div
+          <motion.p
             variants={fadeUp}
-            className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-medium text-muted-foreground sm:text-sm lg:justify-start"
+            className="mt-8 text-xs font-medium text-foreground/80 sm:text-sm"
           >
-            <span className="text-foreground/85">Oracle Certified</span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-primary/70" />
-            <span className="text-foreground/85">3 Real-world Products</span>
-            <span aria-hidden="true" className="h-1 w-1 rounded-full bg-primary/70" />
-            <span className="text-foreground/85">IEEE CIS Core Team</span>
-          </motion.div>
+            Shipped a 1,559-account platform for IEEE CUSB and won ₹75K in hackathon prizes.
+          </motion.p>
         </motion.div>
 
         <motion.div
@@ -171,7 +166,7 @@ export function Hero() {
               </div>
             ) : (
               <img
-                src="/krish-converted.jpg"
+                src="/krish-converted.webp"
                 alt="Portrait of Krish Munjal"
                 width={480}
                 height={640}

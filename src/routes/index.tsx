@@ -3,10 +3,10 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Projects } from "@/components/sections/Projects";
-import { OtherWork } from "@/components/sections/OtherWork";
-import { WhatIBuild } from "@/components/sections/WhatIBuild";
+import { ClientWork } from "@/components/sections/ClientWork";
+import { ExperienceRecognition } from "@/components/sections/ExperienceRecognition";
+import { Research } from "@/components/sections/Research";
 import { Skills } from "@/components/sections/Skills";
-import { Achievements } from "@/components/sections/Achievements";
 import { Contact } from "@/components/sections/Contact";
 
 export const Route = createFileRoute("/")({
@@ -20,10 +20,10 @@ function Index() {
       <main id="main-content">
         <Hero />
         <Projects />
-        <OtherWork />
-        <WhatIBuild />
+        <ClientWork />
+        <ExperienceRecognition />
+        <Research />
         <Skills />
-        <Achievements />
         <Contact />
       </main>
       <Footer />

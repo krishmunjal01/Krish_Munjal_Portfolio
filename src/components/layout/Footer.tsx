@@ -13,12 +13,20 @@ export function Footer() {
             © {new Date().getFullYear()} {SITE.name}
           </span>
         </div>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center justify-center gap-5">
+          <a
+            href={SITE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline transition-colors hover:text-foreground"
+          >
+            Resume
+          </a>
           <a
             href={SITE.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="link-underline transition-colors hover:text-foreground"
           >
             GitHub
           </a>
@@ -26,12 +34,15 @@ export function Footer() {
             href={SITE.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-foreground"
+            className="link-underline transition-colors hover:text-foreground"
           >
             LinkedIn
           </a>
           <ContactModal>
-            <button type="button" className="transition-colors hover:text-foreground">
+            <button
+              type="button"
+              className="link-underline transition-colors hover:text-foreground"
+            >
               Email
             </button>
           </ContactModal>

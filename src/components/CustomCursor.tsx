@@ -90,10 +90,10 @@ export default function CustomCursor() {
         opacity: isVisible ? 1 : 0,
         scale: isHovered ? 3.5 : 1,
         backgroundColor: isHovered ? "transparent" : "var(--primary)",
-        borderWidth: isHovered ? 0.5 : 0,
+        borderWidth: isHovered ? 0.45 : 0,
       }}
       transition={{ duration: 0.16, ease: "easeOut" }}
-      className="pointer-events-none fixed z-[9999] rounded-full border-primary"
+      className="pointer-events-none fixed z-[9999] rounded-full border-solid border-primary"
     />
   );
 }
