@@ -75,35 +75,52 @@ export const FEATURED_PROJECTS: Project[] = [
     headerMeta: "Graviton '26 Winner",
     title: "NetSense",
     ownership: "Team Hackathon Project",
-    pitch: "Software-defined multi-WAN edge gateway uniting Ethernet, 5G USB tethering, and Wi-Fi.",
-    problem: "Single-link drops interrupt live calls, streams, and demos without warning.",
+    pitch:
+      "Software-defined multi-WAN edge gateway uniting Ethernet, 5G USB tethering, and Wi-Fi to keep active sessions online without manual switching.",
+    problem:
+      "Single-link connections drop silently mid-call or mid-stream, while captive portals look connected locally even when real internet traffic is blocked.",
     solution:
-      "A health-scored failover engine using latency, jitter, packet loss, captive portal detection, hysteresis, and anti-flapping safeguards.",
+      "Scores each uplink continuously on latency, jitter, loss, and captive portals, switching Layer 3 routes with anti-flap hysteresis.",
     impact: [
-      { highlight: "Sub-15 ms Layer 3", text: "route switching in hardware failover testing" },
-      { highlight: "18 passing unit tests", text: "plus live telemetry and fault injection" },
-      { highlight: "1st Prize, Graviton 2026", text: "(₹75,000 team prize)" },
+      {
+        highlight: "Sub-15 ms Layer 3",
+        text: "route switching measured in hardware failover testing",
+      },
+      {
+        highlight: "Live telemetry & fault injection",
+        text: "streaming real-time link health over WebSockets",
+      },
+      {
+        highlight: "1st Prize, Graviton 2026",
+        text: "(₹75,000 team prize at CGC University) for live hardware failover execution",
+      },
     ],
     tech: ["Python", "FastAPI", "PowerShell", "WebSockets"],
     previewMotif: "netsense",
-    privateRepoLabel: "Private Repo",
+    privateRepoLabel: "Private team repository",
     screenshots: [],
   },
   {
     id: "eduauto",
     tag: "School Automation Platform",
-    title: "EduAuto - School Management Platform",
+    title: "EduAuto",
     ownership: "Solo Build",
     pitch:
-      "Multi-tenant academic OS built around connected school workflows instead of isolated forms.",
+      "Multi-tenant school operating platform connecting attendance, marks, timetables, and parent updates.",
     problem:
-      "Schools rely on Excel marks, paper registers, manual timetables, and scattered notices.",
+      "Schools run on disconnected Excel sheets, paper registers, manual timetables, and ad-hoc parent messages.",
     solution:
-      "A tenant-isolated full-stack platform with JWT RBAC and an OCR result-extraction pipeline backed by teacher verification.",
+      "Isolates every school by tenant ID with JWT role access and a teacher-verified OCR pipeline before marks are saved or sent.",
     impact: [
-      { highlight: "~80% less manual effort", text: "estimated on test result processing" },
-      { text: "Roll-number validation and human review before persistence" },
-      { text: "Timetable conflict detection, leave approvals, and audit logs" },
+      { highlight: "~80% less manual work", text: "estimated on test result entry via OCR" },
+      {
+        highlight: "Teacher-verified results",
+        text: "checking roll numbers before parent dispatch",
+      },
+      {
+        highlight: "Connected school workflows",
+        text: "spanning timetables, attendance, leave, and audit logs",
+      },
     ],
     tech: ["React", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "OCR"],
     thumbnail: "/eduautothumbnail.webp",
@@ -112,14 +129,29 @@ export const FEATURED_PROJECTS: Project[] = [
     liveLink: "https://edu-auto.vercel.app/",
     demoCredentials: "Login: testadmin@gmail.com | Pass: testadmin",
     screenshots: [
-      { src: "/eduauto/1.webp", alt: "EduAuto dashboard overview screen" },
-      { src: "/eduauto/2.webp", alt: "EduAuto academic workflow interface" },
-      { src: "/eduauto/3.webp", alt: "EduAuto class and student management view" },
-      { src: "/eduauto/4.webp", alt: "EduAuto attendance tracking screen" },
-      { src: "/eduauto/5.webp", alt: "EduAuto result processing pipeline view" },
-      { src: "/eduauto/6.webp", alt: "EduAuto timetable and scheduling view" },
-      { src: "/eduauto/7.webp", alt: "EduAuto notifications and leave management screen" },
-      { src: "/eduauto/8.webp", alt: "EduAuto reporting and audit view" },
+      { src: "/eduauto/1.webp", alt: "EduAuto school administration dashboard overview" },
+      {
+        src: "/eduauto/2.webp",
+        alt: "EduAuto teacher management table with subject and section assignments",
+      },
+      { src: "/eduauto/3.webp", alt: "EduAuto class sections view with enrolled student counts" },
+      {
+        src: "/eduauto/4.webp",
+        alt: "EduAuto system-wide attendance monitoring and correction log",
+      },
+      { src: "/eduauto/5.webp", alt: "EduAuto OCR report image upload screen for test results" },
+      {
+        src: "/eduauto/6.webp",
+        alt: "EduAuto WhatsApp parent message template composer and live preview",
+      },
+      {
+        src: "/eduauto/7.webp",
+        alt: "EduAuto student leave request management with approval status filters",
+      },
+      {
+        src: "/eduauto/8.webp",
+        alt: "EduAuto timetable configuration and auto-generation workspace",
+      },
     ],
   },
   {
@@ -129,26 +161,26 @@ export const FEATURED_PROJECTS: Project[] = [
     title: "Urban Eye",
     ownership: "Team Project · Simulated Prototype",
     pitch:
-      "AI-powered urban road intelligence prototype built for BEL's SIH26124 problem statement.",
+      "Fleet-based road hazard monitoring and 3D corridor digital twin built for Bharat Electronics (SIH26124).",
     problem:
-      "Cities lack continuous, affordable visibility into road hazards across large networks.",
+      "Dedicated survey vans are costly and infrequent, leaving road hazards unmapped between manual inspections.",
     solution:
       "Repurposes public transport fleets as mobile sensing nodes with telemetry ingestion, cross-bus verification, and a 3D digital twin.",
     impact: [
-      { highlight: "Top 5, Code Yudh 2026", text: "at Chandigarh University" },
-      { highlight: "12 simulated buses", text: "across 4 real road corridors in 3D" },
-      { text: "Geospatial event correlation and road-health scoring" },
+      {
+        highlight: "Cross-bus verification",
+        text: "correlating YOLOv8 detections spatially to filter isolated false positives",
+      },
+      {
+        highlight: "12 simulated buses",
+        text: "tracked across 4 real road corridors in a 3D digital twin",
+      },
+      {
+        highlight: "Top 5, Code Yudh 2026",
+        text: "among competing teams at Chandigarh University",
+      },
     ],
-    tech: [
-      "React 19",
-      "TypeScript",
-      "FastAPI",
-      "Node.js",
-      "Socket.IO",
-      "Deck.gl",
-      "MapLibre GL",
-      "YOLOv8",
-    ],
+    tech: ["React 19", "TypeScript", "FastAPI", "Socket.IO", "Deck.gl", "YOLOv8"],
     previewMotif: "urban-eye",
     liveLink: "https://urban-eye-by-n2i.vercel.app/",
     githubLink: "https://github.com/krishmunjal01/Urban_Eye",

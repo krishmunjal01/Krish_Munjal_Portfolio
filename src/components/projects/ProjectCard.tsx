@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Code2 } from "lucide-react";
+import { Code2, Lock } from "lucide-react";
 import type { Project } from "@/data/projects";
 import Magnetic from "@/components/Magnetic";
 import { EASE_EDITORIAL, VIEWPORT_BLOCK, cardReveal } from "@/lib/motion";
@@ -137,8 +137,9 @@ export function ProjectCard({
                 🔒 {project.proprietaryLabel}
               </div>
             ) : project.privateRepoLabel && !project.liveLink ? (
-              <div className="col-span-2 flex cursor-default items-center justify-center rounded-full border border-border/50 bg-card/30 px-4 py-2.5 text-[11px] font-medium text-muted-foreground sm:text-xs">
-                {project.privateRepoLabel}
+              <div className="col-span-2 flex h-[38px] items-center justify-center gap-2 font-mono text-[11px] text-muted-foreground">
+                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>{project.privateRepoLabel}</span>
               </div>
             ) : (
               <>

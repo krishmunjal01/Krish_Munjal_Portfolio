@@ -93,7 +93,7 @@ export function ProjectModal({
             <>
               <DialogHeader className="border-b border-border bg-card/95 px-6 py-4 pr-14 text-left backdrop-blur">
                 <div className="flex flex-wrap items-center gap-2.5">
-                  {project.id !== "ieee-cusb" && (
+                  {!["ieee-cusb", "netsense", "eduauto", "urban-eye"].includes(project.id) && (
                     <>
                       <span className="rounded-full border border-border bg-secondary/70 px-3 py-0.5 text-xs font-medium text-muted-foreground">
                         {project.tag}

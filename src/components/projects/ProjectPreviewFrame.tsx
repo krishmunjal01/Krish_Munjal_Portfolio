@@ -79,7 +79,7 @@ export function ProjectPreviewFrame({
               <div className="mt-0.5 text-sm font-bold text-foreground">&lt; 15 ms switch</div>
             </div>
             <div className="font-mono text-[9px] text-muted-foreground">
-              Hysteresis · Anti-flap · 18 tests
+              Captive Check · Anti-Flap Hysteresis
             </div>
           </div>
         )}
@@ -105,7 +105,7 @@ export function ProjectPreviewFrame({
               </div>
             </div>
             <div className="inline-block rounded-md border border-primary/35 bg-primary/10 px-2.5 py-1 text-[9px] font-semibold text-foreground/85">
-              Cross-bus verify · 3D digital twin
+              Cross-bus consensus · 3D digital twin
             </div>
           </div>
         )}
