@@ -7,8 +7,10 @@ import { VIEWPORT_BLOCK, cardReveal, fadeUp, stagger } from "@/lib/motion";
 
 export function Contact() {
   return (
-    <section id="contact" className="relative border-t border-border px-6 py-20 sm:py-24">
-      <div className="pointer-events-none absolute inset-0 bg-background" />
+    <section
+      id="contact"
+      className="relative border-t border-border bg-card/30 px-6 py-20 sm:py-24"
+    >
       <motion.div
         initial="hidden"
         whileInView="show"
@@ -30,9 +32,8 @@ export function Contact() {
           together.
         </motion.h2>
         <motion.p variants={fadeUp} className="mx-auto mt-6 max-w-xl text-lg text-muted-foreground">
-          I'm a Computer Science Engineering student at Chandigarh University, open to software
-          engineering internships, full-stack products, and applied research collaborations. Have an
-          idea or problem worth solving? Let's talk.
+          Open to software engineering internships, full-stack product builds, and applied research
+          collaborations. Have a role, team, or idea in mind? Let's talk.
         </motion.p>
 
         <motion.div
@@ -57,7 +58,7 @@ export function Contact() {
 
         <motion.div
           variants={fadeUp}
-          className="mt-8 flex items-center justify-center gap-6 text-sm text-muted-foreground"
+          className="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
         >
           <a
             href={SITE.github}
@@ -77,14 +78,14 @@ export function Contact() {
             LinkedIn
           </a>
           <span aria-hidden="true" className="h-1 w-1 rounded-full bg-border" />
-          <ContactModal>
-            <button
-              type="button"
-              className="link-underline transition-colors hover:text-foreground"
-            >
-              Email
-            </button>
-          </ContactModal>
+          <a
+            href={SITE.resumePath}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="link-underline transition-colors hover:text-foreground"
+          >
+            Resume
+          </a>
         </motion.div>
       </motion.div>
     </section>

@@ -6,35 +6,22 @@ export type SkillGroup = {
 export const SKILL_GROUPS: SkillGroup[] = [
   {
     label: "Languages",
-    items: ["JavaScript", "TypeScript", "Python", "C++", "Java"],
+    items: ["TypeScript", "JavaScript", "Python", "C++", "C", "Java", "SQL"],
   },
   {
     label: "Frontend",
-    items: ["React", "Next.js", "TanStack Start", "Tailwind CSS", "HTML", "CSS", "Framer Motion"],
+    items: ["React", "Next.js", "TanStack Start", "Tailwind CSS", "Deck.gl"],
   },
   {
-    label: "Backend",
-    items: ["Node.js", "Express", "FastAPI", "Nitro", "REST APIs", "WebSockets"],
+    label: "Backend & Realtime",
+    items: ["Node.js", "Express", "FastAPI", "WebSockets"],
   },
   {
-    label: "Databases & Cloud",
-    items: ["PostgreSQL", "Supabase", "SQLite", "Prisma", "Drizzle", "Vercel"],
+    label: "Data & Cloud",
+    items: ["PostgreSQL", "Supabase", "pgvector", "Prisma", "Drizzle", "Vercel"],
   },
   {
-    label: "AI & Systems",
-    items: [
-      "Machine Learning",
-      "PCA",
-      "OCR",
-      "YOLO",
-      "RAG",
-      "Groq",
-      "pgvector",
-      "Multi-WAN Networking",
-    ],
-  },
-  {
-    label: "Tools",
-    items: ["Git", "GitHub", "Postman", "PowerShell", "Zod", "React Hook Form", "Vitest"],
+    label: "AI, Data & Engineering",
+    items: ["XGBoost", "SVM", "YOLOv8", "OCR", "RAG", "Pandas", "Git", "Vitest"],
   },
 ];

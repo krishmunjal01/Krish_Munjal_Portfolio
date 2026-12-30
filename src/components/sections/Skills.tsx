@@ -28,29 +28,38 @@ export function Skills() {
         </motion.div>
 
         <div className="divide-y divide-border border-y border-border">
-          {SKILL_GROUPS.map((group) => (
+          {SKILL_GROUPS.map((group, idx) => (
             <motion.div
               key={group.label}
               initial="hidden"
               whileInView="show"
               viewport={VIEWPORT_BLOCK}
               variants={staggerTight}
-              className="grid gap-3 py-5 sm:grid-cols-[190px_1fr] sm:items-center sm:gap-6"
+              className="grid gap-3 py-5 sm:grid-cols-[230px_1fr] sm:items-baseline sm:gap-8"
             >
               <motion.div
                 variants={fadeUp}
-                className="font-mono text-xs uppercase tracking-wider text-muted-foreground"
+                className="font-mono text-xs uppercase tracking-[0.16em] text-foreground/85"
               >
+                <span className="mr-2.5 text-primary-ink">{String(idx + 1).padStart(2, "0")}</span>
                 {group.label}
               </motion.div>
-              <motion.div variants={staggerTight} className="flex flex-wrap gap-2">
-                {group.items.map((skill) => (
+              <motion.div
+                variants={staggerTight}
+                className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5"
+              >
+                {group.items.map((skill, skillIdx) => (
                   <motion.span
                     key={skill}
                     variants={chipReveal}
-                    className="rounded-full border border-border bg-card/70 px-3 py-1 text-xs font-medium text-foreground/90 transition-colors hover:border-primary/45"
+                    className="inline-flex items-center gap-2.5 text-sm font-medium text-foreground/90 transition-colors hover:text-primary-ink sm:text-[15px]"
                   >
-                    {skill}
+                    <span>{skill}</span>
+                    {skillIdx < group.items.length - 1 && (
+                      <span aria-hidden="true" className="select-none text-muted-foreground/45">
+                        ·
+                      </span>
+                    )}
                   </motion.span>
                 ))}
               </motion.div>

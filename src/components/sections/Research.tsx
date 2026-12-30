@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import { CountUpMetric } from "@/components/CountUpMetric";
-import { ACIT_PAPER, ONGOING_RESEARCH, PUBLISHED_PATENT } from "@/data/research";
+import { ACIT_PAPER, PUBLISHED_PATENT } from "@/data/research";
 import { VIEWPORT_BLOCK, cardReveal, fadeUp, stagger } from "@/lib/motion";
 
 export function Research() {
@@ -35,12 +34,18 @@ export function Research() {
             viewport={VIEWPORT_BLOCK}
             custom={0}
             variants={cardReveal}
-            className="flex flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 shadow-[var(--shadow-card)] sm:p-7"
+            whileHover={{ y: -3, transition: { type: "spring", stiffness: 300, damping: 24 } }}
+            className="flex flex-col rounded-2xl border border-border bg-card/85 p-6 shadow-[var(--shadow-card)] transition-colors hover:border-primary/40 sm:p-7"
           >
             <div>
-              <span className="inline-block rounded-full border border-primary/30 bg-primary/10 px-3 py-0.5 text-xs font-medium text-primary-ink">
-                {ACIT_PAPER.status}
-              </span>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border/60 pb-3">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-primary-ink">
+                  {ACIT_PAPER.eyebrow}
+                </span>
+                <span className="font-mono text-[11px] text-muted-foreground">
+                  {ACIT_PAPER.headerRight}
+                </span>
+              </div>
               <h3 className="mt-4 text-xl font-bold leading-snug tracking-tight">
                 {ACIT_PAPER.title}
               </h3>
@@ -52,19 +57,20 @@ export function Research() {
               </p>
             </div>
 
-            <div className="mt-6">
-              <div className="grid grid-cols-2 gap-3 rounded-xl border border-border bg-background/60 p-4 sm:grid-cols-4">
-                {ACIT_PAPER.metrics.map((m) => (
-                  <div key={m.label}>
-                    <div className="text-base font-bold tracking-tight text-foreground">
-                      <CountUpMetric value={m.value} />
-                    </div>
-                    <div className="text-[10px] text-muted-foreground">{m.label}</div>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-2 font-mono text-[10px] text-muted-foreground">{ACIT_PAPER.note}</p>
-            </div>
+            <ul className="mt-5 space-y-2 border-t border-border/60 pt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {ACIT_PAPER.highlights.map((item) => (
+                <li key={item.lead} className="flex items-start gap-2.5">
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/75"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-semibold text-foreground">{item.lead}</strong>{" "}
+                    {item.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </motion.article>
 
           <motion.article
@@ -73,12 +79,15 @@ export function Research() {
             viewport={VIEWPORT_BLOCK}
             custom={1}
             variants={cardReveal}
-            className="flex flex-col justify-between rounded-2xl border border-border bg-card/85 p-6 shadow-[var(--shadow-card)] sm:p-7"
+            whileHover={{ y: -3, transition: { type: "spring", stiffness: 300, damping: 24 } }}
+            className="flex flex-col rounded-2xl border border-border bg-card/85 p-6 shadow-[var(--shadow-card)] transition-colors hover:border-primary/40 sm:p-7"
           >
             <div>
-              <span className="inline-block rounded-full border border-border bg-secondary/70 px-3 py-0.5 text-xs font-medium text-muted-foreground">
-                {PUBLISHED_PATENT.status}
-              </span>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 border-b border-border/60 pb-3">
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-primary-ink">
+                  {PUBLISHED_PATENT.eyebrow}
+                </span>
+              </div>
               <h3 className="mt-4 text-xl font-bold leading-snug tracking-tight">
                 {PUBLISHED_PATENT.title}
               </h3>
@@ -88,35 +97,22 @@ export function Research() {
               </p>
             </div>
 
-            <p className="mt-6 border-t border-border/70 pt-4 font-mono text-[10px] text-muted-foreground">
-              {PUBLISHED_PATENT.note}
-            </p>
+            <ul className="mt-5 space-y-2 border-t border-border/60 pt-4 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {PUBLISHED_PATENT.highlights.map((item) => (
+                <li key={item.lead} className="flex items-start gap-2.5">
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary/75"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    <strong className="font-semibold text-foreground">{item.lead}</strong>{" "}
+                    {item.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
           </motion.article>
         </div>
-
-        <motion.div
-          initial="hidden"
-          whileInView="show"
-          viewport={VIEWPORT_BLOCK}
-          variants={stagger}
-          className="mt-10 border-t border-border pt-7"
-        >
-          <motion.div
-            variants={fadeUp}
-            className="mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground"
-          >
-            Currently Exploring
-          </motion.div>
-          <div className="grid gap-5 md:grid-cols-3">
-            {ONGOING_RESEARCH.map((item) => (
-              <motion.div key={item.title} variants={fadeUp} className="space-y-1">
-                <div className="text-sm font-semibold text-foreground">{item.title}</div>
-                <p className="text-xs leading-relaxed text-muted-foreground">{item.detail}</p>
-                <p className="font-mono text-[10px] font-medium text-primary-ink">{item.status}</p>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
       </div>
     </section>
   );

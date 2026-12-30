@@ -50,6 +50,10 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
     setErrorMessage("");
 
     try {
+      if (!SITE.formspreeEndpoint) {
+        throw new Error("Contact form unavailable. Please use the email option below.");
+      }
+
       const response = await fetch(SITE.formspreeEndpoint, {
         method: "POST",
         headers: {
@@ -126,7 +130,7 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
             <DialogDescription className="mt-2 text-base text-muted-foreground">
               Thanks for reaching out. I'll get back to you as soon as possible.
             </DialogDescription>
-            <Button className="mt-8 w-full" onClick={() => handleOpenChange(false)}>
+            <Button className="mt-8 w-full rounded-full" onClick={() => handleOpenChange(false)}>
               Close
             </Button>
           </div>
@@ -159,7 +163,7 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                       <FormLabel>Your Name</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="John Doe"
+                          placeholder="Your name"
                           autoComplete="name"
                           disabled={isSubmitting}
                           {...field}
@@ -178,7 +182,7 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                       <FormControl>
                         <Input
                           type="email"
-                          placeholder="john@example.com"
+                          placeholder="you@company.com"
                           autoComplete="email"
                           disabled={isSubmitting}
                           {...field}
@@ -196,7 +200,7 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                       <FormLabel>Your Message</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Hi Krish, I'd like to talk about..."
+                          placeholder="Share a few details about the role, project, or collaboration..."
                           className="min-h-[120px] resize-none"
                           disabled={isSubmitting}
                           {...field}
@@ -217,7 +221,7 @@ export function ContactModal({ children }: { children: React.ReactNode }) {
                 )}
 
                 <div className="flex flex-col gap-3 pt-2">
-                  <Button type="submit" disabled={isSubmitting} className="w-full">
+                  <Button type="submit" disabled={isSubmitting} className="w-full rounded-full">
                     {isSubmitting ? (
                       <>
                         <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden="true" />

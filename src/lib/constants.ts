@@ -11,7 +11,7 @@ export const SITE = {
   github: "https://github.com/krishmunjal01",
   linkedin: "https://www.linkedin.com/in/krishmunjal/",
   resumePath: "/Krish_Munjal_Resume.pdf",
-  formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT || "https://formspree.io/f/xlgyrdrv",
+  formspreeEndpoint: import.meta.env.VITE_FORMSPREE_ENDPOINT?.trim() || "",
   gaMeasurementId: import.meta.env.VITE_GA_MEASUREMENT_ID?.trim() || "",
 } as const;
 
