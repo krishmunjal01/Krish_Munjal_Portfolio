@@ -1,4 +1,3 @@
-import { ArrowDown } from "lucide-react";
 import type { ProjectId } from "@/data/projects";
 
 function Node({
@@ -331,54 +330,136 @@ export function ArchitectureDiagram({ projectId }: { projectId: ProjectId }) {
   }
 
   if (projectId === "certifyai") {
-    const steps = [
-      { label: "Upload Template + Place Name / UID Fields", highlight: false },
-      { label: "Import Excel Participant Sheet", highlight: false },
-      { label: "Auto-Generate + Manual Review", highlight: true },
-      { label: "ZIP Export or Individual Email Dispatch", highlight: false },
-      { label: "500+ Delivered via IEEE CUSB", highlight: false },
+    const deliveryChannels = [
+      {
+        title: "Individual Email Dispatch",
+        detail: "Dynamic {name} & {event_name} Templates · Private Per-Recipient Files",
+      },
+      {
+        title: "Bulk Archive Export",
+        detail: "Batch Certificate Packaging · Single ZIP Download",
+      },
     ];
+
     return (
       <div
-        className="flex w-full flex-col items-center justify-center px-3 py-4"
+        className="mx-auto flex w-full max-w-md flex-col items-center justify-center px-3.5 py-4"
         aria-label="CertifyAI automation pipeline diagram"
       >
-        {steps.map((step, idx) => (
-          <div key={step.label} className="flex w-full max-w-[260px] flex-col items-center">
-            <div
-              className={`w-full rounded-lg border px-3 py-1.5 text-center text-[10px] font-medium shadow-sm ${
-                step.highlight
-                  ? "border-primary/40 bg-primary/10 font-semibold text-primary-ink"
-                  : "border-border bg-card text-foreground"
-              }`}
-            >
-              {step.label}
-            </div>
-            {idx < steps.length - 1 && (
-              <ArrowDown className="my-0.5 h-3.5 w-3.5 text-primary/60" aria-hidden="true" />
-            )}
+        <div className="grid w-full grid-cols-2 gap-2">
+          <div className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-center shadow-sm">
+            <div className="text-[11px] font-semibold text-foreground">Visual Layout Editor</div>
+            <div className="text-[9.5px] text-muted-foreground">X / Y % &amp; font calibration</div>
           </div>
-        ))}
+          <div className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-center shadow-sm">
+            <div className="text-[11px] font-semibold text-foreground">
+              Participant Sheet Import
+            </div>
+            <div className="text-[9.5px] text-muted-foreground">.xlsx Name, UID &amp; Email</div>
+          </div>
+        </div>
+
+        <Connector />
+
+        <div className="w-full rounded-xl border border-primary/40 bg-primary/10 px-3.5 py-2 text-center shadow-sm">
+          <div className="text-[11px] font-semibold text-primary-ink">
+            Node.js &amp; Python Certificate Engine
+          </div>
+          <div className="mt-0.5 text-[9.5px] text-foreground/75">
+            Coordinate Text Overlay · Saved Layouts · Manual Review Gate
+          </div>
+        </div>
+
+        <Connector />
+
+        <div className="flex w-full flex-col gap-1.5">
+          {deliveryChannels.map((channel) => (
+            <div
+              key={channel.title}
+              className="rounded-lg border border-border/80 bg-card/80 px-3 py-1.5 text-center"
+            >
+              <div className="text-[10.5px] font-semibold text-foreground">{channel.title}</div>
+              <div className="text-[9.5px] text-muted-foreground">{channel.detail}</div>
+            </div>
+          ))}
+        </div>
+
+        <Connector />
+
+        <div className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-center shadow-sm">
+          <div className="text-[11px] font-semibold text-foreground">
+            Embedded Inside IEEE CUSB Operations
+          </div>
+          <div className="mt-0.5 text-[9.5px] text-muted-foreground">
+            500+ Personalized Certificates Delivered Across Branch Events
+          </div>
+        </div>
       </div>
     );
   }
 
+  const workflowEngines = [
+    {
+      title: "Order, Offer & Billing Engine",
+      detail: "Itemized Totals · Offer Application · Cash & UPI Prompting",
+    },
+    {
+      title: "Analytics & Stock Engine",
+      detail: "Daily Revenue / Cost / Profit · Matplotlib Charts · Stock Alerts",
+    },
+  ];
+
   return (
     <div
-      className="flex w-full flex-col items-center justify-center px-3 py-4"
+      className="mx-auto flex w-full max-w-md flex-col items-center justify-center px-3.5 py-4"
       aria-label="Dukaan Dost architecture diagram"
     >
-      <Node>Store Owner / WhatsApp Order Input</Node>
-      <Connector />
-      <Node highlight>Python Application (app.py)</Node>
-      <Connector />
-      <div className="flex flex-wrap items-center justify-center gap-1.5">
-        <Node subtle>products.csv</Node>
-        <Node subtle>orders.csv</Node>
-        <Node subtle>offers.csv</Node>
+      <div className="grid w-full grid-cols-2 gap-2">
+        <div className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-center shadow-sm">
+          <div className="text-[11px] font-semibold text-foreground">Customer Chat Flow</div>
+          <div className="text-[9.5px] text-muted-foreground">Browse, cart, checkout &amp; pay</div>
+        </div>
+        <div className="rounded-lg border border-border bg-card px-2.5 py-1.5 text-center shadow-sm">
+          <div className="text-[11px] font-semibold text-foreground">PIN-Gated Owner Mode</div>
+          <div className="text-[9.5px] text-muted-foreground">
+            P&amp;L, sales charts &amp; restock
+          </div>
+        </div>
       </div>
+
       <Connector />
-      <Node>Pandas Processing · Itemized Billing · Stock Tracking</Node>
+
+      <div className="w-full rounded-xl border border-primary/40 bg-primary/10 px-3.5 py-2 text-center shadow-sm">
+        <div className="text-[11px] font-semibold text-primary-ink">
+          Python Command &amp; State Router (app.py)
+        </div>
+        <div className="mt-0.5 text-[9.5px] text-foreground/75">
+          Command Parsing · Cart State · Discount Rules · Admin PIN Guard
+        </div>
+      </div>
+
+      <Connector />
+
+      <div className="flex w-full flex-col gap-1.5">
+        {workflowEngines.map((engine) => (
+          <div
+            key={engine.title}
+            className="rounded-lg border border-border/80 bg-card/80 px-3 py-1.5 text-center"
+          >
+            <div className="text-[10.5px] font-semibold text-foreground">{engine.title}</div>
+            <div className="text-[9.5px] text-muted-foreground">{engine.detail}</div>
+          </div>
+        ))}
+      </div>
+
+      <Connector />
+
+      <div className="w-full rounded-xl border border-border bg-card px-3.5 py-2 text-center shadow-sm">
+        <div className="text-[11px] font-semibold text-foreground">CSV Data Store via Pandas</div>
+        <div className="mt-0.5 text-[9.5px] text-muted-foreground">
+          products.csv · orders.csv · offers.csv
+        </div>
+      </div>
     </div>
   );
 }

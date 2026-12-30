@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Code2 } from "lucide-react";
 import type { Project } from "@/data/projects";
+import Magnetic from "@/components/Magnetic";
 import { VIEWPORT_BLOCK, cardReveal } from "@/lib/motion";
 
 export function CompactProjectCard({
@@ -56,13 +57,17 @@ export function CompactProjectCard({
       </div>
 
       <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <button
-          type="button"
-          onClick={onOpenModal}
-          className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground transition-all hover:brightness-110"
-        >
-          View Details
-        </button>
+        <Magnetic>
+          <motion.button
+            type="button"
+            onClick={onOpenModal}
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground transition-all hover:brightness-110"
+          >
+            View Details
+          </motion.button>
+        </Magnetic>
         {project.githubLink && (
           <a
             href={project.githubLink}

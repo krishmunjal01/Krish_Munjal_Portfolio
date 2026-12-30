@@ -181,10 +181,33 @@ export const FEATURED_PROJECTS: Project[] = [
       },
     ],
     tech: ["React 19", "TypeScript", "FastAPI", "Socket.IO", "Deck.gl", "YOLOv8"],
+    thumbnail: "/urban-eye/1.webp",
+    thumbnailAlt: "Urban Eye transit corridor map tracking 12 active buses across Chandigarh",
     previewMotif: "urban-eye",
     liveLink: "https://urban-eye-by-n2i.vercel.app/",
     githubLink: "https://github.com/krishmunjal01/Urban_Eye",
-    screenshots: [],
+    screenshots: [
+      {
+        src: "/urban-eye/1.webp",
+        alt: "Urban Eye 2D transit corridor map tracking 12 active buses across Chandigarh",
+      },
+      {
+        src: "/urban-eye/2.webp",
+        alt: "Urban Eye 3D digital twin view showing simulated fleet buses across mapped corridors",
+      },
+      {
+        src: "/urban-eye/3.webp",
+        alt: "Urban Eye verified road pothole alert showing 94% confidence and cross-bus confirmation",
+      },
+      {
+        src: "/urban-eye/4.webp",
+        alt: "Urban Eye YOLOv8 road pothole bounding-box detection frame",
+      },
+      {
+        src: "/urban-eye/5.webp",
+        alt: "Urban Eye live bus telemetry and multi-camera inspection panel for BUS-002",
+      },
+    ],
   },
 ];
 
@@ -196,14 +219,26 @@ export const MORE_PROJECTS: Project[] = [
     title: "CertifyAI",
     ownership: "Solo Build · Integrated in IEEE CUSB",
     pitch:
-      "Reusable certificate automation: place Name and UID fields once on a template, import Excel data, review manually, export ZIPs, or email each participant individually.",
-    tech: ["React", "Python"],
+      "Template-driven certificate studio with visual coordinate alignment, Excel batch imports, manual review, and individual email delivery, powering 500+ certificates inside IEEE CUSB.",
+    tech: ["React", "TypeScript", "Node.js", "Python"],
     proprietaryLabel: "Internal: IEEE CIS CUSB",
     screenshots: [
-      { src: "/certify/1.webp", alt: "CertifyAI event automation workflow screen" },
-      { src: "/certify/2.webp", alt: "CertifyAI participant data ingestion view" },
-      { src: "/certify/3.webp", alt: "CertifyAI certificate generation interface" },
-      { src: "/certify/4.webp", alt: "CertifyAI batch distribution summary screen" },
+      {
+        src: "/certify/1.webp",
+        alt: "CertifyAI platform overview showing events, participants, certificates, and emails delivered",
+      },
+      {
+        src: "/certify/2.webp",
+        alt: "CertifyAI create new event screen with certificate template upload",
+      },
+      {
+        src: "/certify/3.webp",
+        alt: "CertifyAI upload data and processing actions workspace for Excel import and email dispatch",
+      },
+      {
+        src: "/certify/4.webp",
+        alt: "CertifyAI live positioning editor adjusting Name and UID coordinates and font size",
+      },
     ],
   },
   {
@@ -214,15 +249,30 @@ export const MORE_PROJECTS: Project[] = [
     title: "Dukaan Dost",
     ownership: "Solo Build · Early Prototype",
     pitch:
-      "Lightweight retail workflow automation for local kirana stores covering order processing, itemized billing, and inventory tracking. Selected for the state-level OpenAI Buildathon.",
-    tech: ["Python", "Pandas"],
+      "Chat-based retail workflow for local kirana stores covering multi-item ordering, itemized billing with offers, stock tracking, and owner profit & sales insights.",
+    tech: ["Python", "Pandas", "Matplotlib"],
     githubLink: "https://github.com/krishmunjal01/Dukaan-Dost",
     screenshots: [
-      { src: "/dukaan-dost/1.webp", alt: "Dukaan Dost welcome menu on WhatsApp" },
-      { src: "/dukaan-dost/2.webp", alt: "Dukaan Dost product browsing flow" },
-      { src: "/dukaan-dost/3.webp", alt: "Dukaan Dost order placement step" },
-      { src: "/dukaan-dost/4.webp", alt: "Dukaan Dost order confirmation message" },
-      { src: "/dukaan-dost/5.webp", alt: "Dukaan Dost offers and support workflow" },
+      {
+        src: "/dukaan-dost/1.webp",
+        alt: "Dukaan Dost welcome menu showing product list and daily offers on chat",
+      },
+      {
+        src: "/dukaan-dost/2.webp",
+        alt: "Dukaan Dost multi-item cart and checkout summary flow",
+      },
+      {
+        src: "/dukaan-dost/3.webp",
+        alt: "Dukaan Dost automatic offer calculation, itemized bill, and cash or UPI prompt",
+      },
+      {
+        src: "/dukaan-dost/4.webp",
+        alt: "Dukaan Dost PIN-protected owner admin menu with restock and offer commands",
+      },
+      {
+        src: "/dukaan-dost/5.webp",
+        alt: "Dukaan Dost all-time sales bar chart, daily profit summary, and stock levels",
+      },
     ],
   },
 ];
@@ -234,7 +284,6 @@ export type ClientProject = {
   subtitle: string;
   domainLabel: string;
   description: string;
-  note?: string;
   tech: string[];
   link: string;
 };
@@ -245,8 +294,7 @@ export const CLIENT_WORK: ClientProject[] = [
     subtitle: "Where volunteers & donors connect",
     domainLabel: "universaleducationaltrust.org",
     description:
-      "Nine-route SSR web application built with TanStack Start and React 19, featuring volunteer applications, CSR partnership inquiries, interactive photo galleries, donation pledges, and database-backed forms.",
-    note: "Private repo · Payment gateway integration pending",
+      "Built a welcoming home for the trust's community outreach, making it simple for people to step up as volunteers, explore real work on the ground through field galleries, start CSR partnerships, and pledge their support.",
     tech: ["TanStack Start", "React 19", "TypeScript", "Supabase", "Drizzle"],
     link: "https://universaleducationaltrust.org/",
   },
@@ -255,7 +303,7 @@ export const CLIENT_WORK: ClientProject[] = [
     subtitle: "A clear home for their mission",
     domainLabel: "minotimemorials.com",
     description:
-      "Designed and deployed a responsive website for a charitable organization to support programme communication, accessibility, and public outreach with supporters.",
+      "Tells the story of a team working quietly across remote villages: helping underprivileged children learn, organizing rural medical camps, backing women's self-help and sustainable livelihoods, protecting the environment, and rushing in with disaster relief.",
     tech: ["HTML", "CSS", "JavaScript"],
     link: "https://www.minotimemorials.com/",
   },

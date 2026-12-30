@@ -92,21 +92,9 @@ export function ProjectModal({
           {project && (
             <>
               <DialogHeader className="border-b border-border bg-card/95 px-6 py-4 pr-14 text-left backdrop-blur">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  {!["ieee-cusb", "netsense", "eduauto", "urban-eye"].includes(project.id) && (
-                    <>
-                      <span className="rounded-full border border-border bg-secondary/70 px-3 py-0.5 text-xs font-medium text-muted-foreground">
-                        {project.tag}
-                      </span>
-                      <span className="rounded-full border border-primary/25 bg-primary/10 px-3 py-0.5 text-xs font-medium text-foreground/85">
-                        {project.ownership}
-                      </span>
-                    </>
-                  )}
-                  <DialogTitle className="text-xl font-bold tracking-tight">
-                    {project.title}
-                  </DialogTitle>
-                </div>
+                <DialogTitle className="text-xl font-bold tracking-tight">
+                  {project.title}
+                </DialogTitle>
                 <DialogDescription className="pt-1 text-sm text-muted-foreground">
                   {project.pitch}
                 </DialogDescription>
